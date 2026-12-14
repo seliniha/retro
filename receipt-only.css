@@ -1,0 +1,135 @@
+/* 원래 디자인 위에 얹는 최소 레이어: 영수증 발급 화면 + 나만의 항목 + 파일 버튼 숨김 */
+
+/* 파일 저장·불러오기·지우기 버튼 숨김 */
+#write>.toolbar:has(#download){display:none}
+
+/* 영수증 발급 탭: 영수증 이미지와 저장 버튼만 */
+.theme-switch,.receipt-controls,#selected .receipt-help,.receipt-legend{display:none!important}
+.receipt-stage{background:none!important;border:0!important;padding:0!important;box-shadow:none}
+#receipt-actions button:not(.primary){display:none}
+body.receipt-mode header,body.receipt-mode footer,body.receipt-mode .sticker-strip,
+body.receipt-mode main>*:not(#selected):not(nav.toolbar),
+body.receipt-mode #selected>*:not(#receipt-stage):not(#receipt-actions){display:none!important}
+body.receipt-mode #selected{background:none!important;border:0!important;box-shadow:none!important;padding:28px 0 120px!important;margin:0 auto!important;min-height:100vh;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+body.receipt-mode #selected:before,body.receipt-mode #selected:after{display:none!important}
+body.receipt-mode .receipt-stage{margin:0!important}
+body.receipt-mode .receipt-stage canvas{width:min(92vw,520px);border:0;box-shadow:0 18px 40px rgba(60,40,90,.3)}
+body.receipt-mode #receipt-actions{margin:0!important;justify-content:center}
+
+/* 나만의 항목 */
+.card{position:relative}
+.card .custom-del{position:absolute;top:6px;right:8px;min-height:0;padding:2px 8px;font-size:.75rem;box-shadow:none}
+.card[data-cat="나만의 항목"]>.category:after,.add-card>.category:after{display:none}
+.add-card{border-style:dashed!important}
+.add-form{display:flex;gap:8px;margin:10px 0 2px}
+.add-form input{flex:1;min-width:0;min-height:44px}
+.add-form button{min-height:44px;padding:8px 16px}
+.add-msg{margin:6px 0 0;font-size:.8rem;min-height:0}
+.add-msg:empty{display:none}
+
+/* 실사 스티커·미니 창 이미지 없이 */
+.hand-sticker,.memory-sticker,.name-charm,.sticker-strip,.hero-preview{display:none!important}
+
+/* 영수증 화면 상태 안내 (usability.js가 만드는 요소) — 4173 톤으로 */
+.receipt-stage:empty,#receipt-actions:empty{display:none!important}
+body.receipt-mode #selected#selected#selected>.receipt-state{display:block!important;background:#fff7fb;border:2px solid #6b4f7a;box-shadow:5px 5px 0 #a58bb4;padding:22px;max-width:440px;width:100%;line-height:1.8}
+body.receipt-mode #selected#selected#selected>.receipt-state[hidden]{display:none!important}
+.receipt-state h2{margin:0 0 10px!important}
+.receipt-state p{margin:0 0 16px!important}
+.receipt-state button{width:100%;min-height:46px}
+body.receipt-mode #selected#selected#selected>.receipt-ready{display:block!important;text-align:center;background:#fff7fbe6;padding:10px 14px;border:2px solid #6b4f7a;max-width:520px}
+body.receipt-mode #selected#selected#selected>.receipt-ready[hidden]{display:none!important}
+body.view-focused main>.hero,body.view-focused main>.note,body.view-focused main>.desktop-status{display:none!important}
+
+/* ── 디자인 정리 ── */
+.archive-home,.desktop-status{display:none!important}
+/* 카드 분류 띠: 장식 ▣ · × 빼고, 도트가 또렷한 16px */
+.card>.category:before,.card>.category:after{content:none!important;display:none!important}
+.card>.category{font-size:16px!important;line-height:18px;padding:8px 12px!important;color:#6b4560!important;min-height:0!important}
+/* 일정표 시간 · 출처 글자 또렷하게 */
+.time{font-size:16px!important;color:#7a5069!important}
+footer{font-size:13px!important;color:#7d6779!important}
+footer a{color:#6b4f7a!important}
+/* 타이머 버튼 간격 */
+.timerbox #start,.timerbox #reset{margin:0 6px}
+.agenda{grid-template-columns:84px 1fr!important;gap:12px!important}.time{white-space:nowrap}
+
+/* ── 디자인 피드백 반영 ── */
+/* 1) 분류마다 띠 색 하나: 시상식=핑크, 올해의 일=민트, 내년엔=보라, 나만의 항목=연보라 */
+.card[data-cat="올해의 시상식"]>.category{background:#f0c5d9!important}
+.card[data-cat="올해의 일"]>.category{background:#d0e6df!important}
+.card[data-cat="내년엔"]>.category{background:#d9caef!important}
+.card[data-cat="나만의 항목"]>.category,.add-card>.category{background:#ece3f7!important}
+/* 2) 화면의 주요 버튼은 모두 핑크 */
+.primary,button.primary,.start-writing{background:#d995b8!important;color:#502f49!important;border-color:#61416b!important;box-shadow:inset 2px 2px #f6d6e7,inset -2px -2px #b9729a,2px 2px #8f709e!important}
+/* 3) 아래 메뉴: 지금 화면은 핑크로 채움 */
+nav.toolbar button.active{background:#d995b8!important;color:#502f49!important;border-color:#61416b!important;box-shadow:inset 2px 2px #b9729a!important}
+/* 4) 영수증 위 안내는 테두리 없는 작은 한 줄 */
+body.receipt-mode #selected#selected#selected>.receipt-ready{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;font-size:13px!important;color:#6b5577!important}
+/* 5) 영수증 화면 아래 빈 공간 줄이기 */
+body.receipt-mode #selected{min-height:0!important;justify-content:flex-start!important;padding:20px 0 96px!important}
+/* 6) 줄바꿈을 단어 단위로 고르게 */
+.card h3,.card .small,.agenda p,.note,.desc,.receipt-ready,.receipt-state p{word-break:keep-all;text-wrap:pretty}
+
+/* ── 디자인 피드백 2차 ── */
+/* 1) 함께 나누기 화면도 단어 단위 줄바꿈 */
+#guide,#guide p,#guide h2,.prompt,.timerbox,#write p,footer{word-break:keep-all;text-wrap:pretty}
+/* 2) 약속은 한 줄에 하나씩 */
+.prompt ul.promise{margin:10px 0 0;padding:0;list-style:none}
+.prompt ul.promise li{position:relative;padding-left:16px;margin:6px 0;line-height:1.5}
+.prompt ul.promise li:before{content:"♡";position:absolute;left:0;color:#c0749c}
+/* 4) 타이머 설명과 버튼 사이 여백 */
+.timerbox .small{margin-top:14px!important}
+
+/* ── 디자인 피드백 3차: 구역 제목 한 번, 카드 띠는 색만 ── */
+#questions>.group-head{grid-column:1/-1;margin:22px 0 -4px;padding-left:12px;font-size:20px;font-weight:400;color:#4f3148;border-left:8px solid #f0c5d9;line-height:1.2}
+#questions>.group-head:first-child{margin-top:4px}
+#questions>.group-head[data-cat="올해의 일"]{border-left-color:#a9d3c5}
+#questions>.group-head[data-cat="내년엔"]{border-left-color:#c3aee6}
+#questions>.group-head[data-cat="나만의 항목"]{border-left-color:#d8c9ec}
+#questions>.group-head.hidden{display:none}
+.card>.category{font-size:0!important;line-height:0!important;height:10px!important;min-height:0!important;padding:0!important}
+
+
+/* ── 파스텔 별·스마일: 글자 바로 옆, 확실한 자리에만 ── */
+html,body{overflow-x:clip}
+.soft-stk{height:auto;pointer-events:none;user-select:none;transform:rotate(var(--r,0deg));filter:drop-shadow(0 1px 1.5px #5a3f6430)}
+.window-title{position:relative}
+.soft-stk.in-bar{position:absolute;top:50%;transform:translate(-50%,-50%) rotate(var(--r))}
+.soft-stk.by-title{position:absolute;right:-30px;z-index:7}
+body.view-focused .soft-stk.by-title{display:none}
+footer{position:relative}
+.soft-stk.in-foot{position:absolute}
+.in-foot.f1{right:46px;top:-22px}.in-foot.f2{right:18px;top:-14px}.in-foot.f3{right:80px;top:-12px}.in-foot.f4{left:-6px;bottom:-4px}
+.soft-stk.inline{display:inline-block;vertical-align:middle;margin:-8px 0 -6px 8px}
+.soft-stk.inline+.soft-stk.inline{margin-left:-2px;vertical-align:top}
+.timerbox{position:relative}
+.soft-stk.by-clock{position:absolute;right:30px;top:74px}
+body.receipt-mode .soft-stk{display:none!important}
+@media (min-width:900px){.soft-stk.by-title{width:76px!important;right:-38px}.soft-stk.by-clock{right:22%}}
+
+/* ── 함께 나누기: 제목 아래 다섯 친구 ── */
+#guide .crew{margin:10px 0 14px;max-width:230px}
+#guide .crew img{display:block;width:100%;height:auto}
+@media (min-width:900px){#guide .crew{max-width:260px}}
+
+/* ── 화면 전환 때 제목에 옮겨진 초점 테두리 숨기기(키보드로 이동할 땐 버튼 테두리는 그대로) ── */
+#guide h2[tabindex="-1"]:focus{outline:none;box-shadow:none}
+/* ── 질문 카드 사이 간격 줄이기 ── */
+@media (max-width:700px){#questions.grid{gap:16px}#questions>.group-head{margin-top:14px}}
+
+/* ── 배경의 + 패턴 끄기 (파일은 남겨 둠) ── */
+body:before{background-image:none!important}
+
+/* ── 빈 영수증 안내 팝업 ── */
+dialog.receipt-guard{padding:0;width:min(320px,calc(100vw - 48px));border:2px solid #4f3148;background:#fbf3f7;box-shadow:4px 5px 0 #c6a9c1;color:#4f3148}
+dialog.receipt-guard::backdrop{background:#4f314855}
+.receipt-guard .window-title{position:static}
+.receipt-guard .rg-body{padding:20px 20px 18px;text-align:center}
+.receipt-guard strong{display:block;font-size:18px;margin-bottom:8px}
+.receipt-guard p{margin:0 0 16px;line-height:1.7;word-break:keep-all}
+.receipt-guard button{min-width:120px}
+
+/* ── 아티팩트 공개 링크용 저장 시트 ── */
+dialog.save-sheet{width:min(360px,calc(100vw - 32px))}
+.save-sheet img{display:block;width:100%;max-height:60vh;object-fit:contain;margin:0 0 14px;-webkit-touch-callout:default;user-select:auto}
