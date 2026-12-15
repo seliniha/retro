@@ -163,3 +163,16 @@ footer p{max-width:440px;margin-left:auto!important;margin-right:auto!important;
 .receipt-actions{flex-direction:column!important;align-items:center!important;gap:14px!important}
 .receipt-actions .download-link{font-size:13px;color:#fffdf8;text-decoration:underline;text-underline-offset:3px;opacity:.9}
 .receipt-actions .download-link:hover{opacity:1}
+/* 올해의 키워드: 짧은 칸 3개 */
+.kw-inputs{display:flex;gap:10px;margin:6px 0 4px}
+.kw-inputs input{flex:1 1 0;min-width:0;border:0;border-bottom:1.5px solid #6074d580;background:transparent;font:inherit;font-size:15px;color:inherit;padding:9px 2px;border-radius:0;outline:0}
+.kw-inputs input::placeholder{color:#6074d570}
+.kw-inputs input:focus{border-bottom-color:#6074d5}
+.kw-inputs input:focus-visible{outline:2px solid #6074d5;outline-offset:2px}
+@media(max-width:520px){.kw-inputs{gap:8px}.kw-inputs input{font-size:14px}}
+.kw-card textarea{display:none!important}
+.kw-inputs input,.kw-inputs input:focus{font-size:16px!important}
+.kw-inputs input:focus,.kw-inputs input:focus-visible{outline:0!important;box-shadow:none!important;border-bottom:2px solid #6074d5!important;padding-bottom:8.5px}
+/* NEW 라벨: 채운 칩 + 여백 */
+.add-card:before{display:inline-block!important;width:auto!important;height:auto!important;padding:4px 7px 3px!important;background:#6074d5!important;color:#fffdf8!important;border:0!important;font-size:9.5px!important;font-weight:500!important;letter-spacing:.14em!important;line-height:1!important}
+.card[data-cat="나만의 항목"]:not(.add-card):before{display:inline-block!important;width:auto!important;height:auto!important;padding:3px 6px 2px!important;line-height:1!important}
