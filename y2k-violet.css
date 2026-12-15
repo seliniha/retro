@@ -1,0 +1,64 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* ── 보라·남색 바탕 + 라임·핑크·노랑·하늘 포인트: 컴퓨터 창 틀은 두고 색만 (y2k-pixel.css 위에 덮음) ── */
+html:root{--ink:#1e1b4b;--lav:#c3b6ff;--lav-d:#7b6cf0;--lime:#d4f46a;--hot:#ff8fcf;--sun:#ffd95a;--sky:#8fd6ff;--paper:#fbfaf5}
+
+/* 배경: 파도 사진과 같은 남색 → 보라 → 라벤더 */
+html body{color:#2a2650;background:linear-gradient(180deg,#9c93e6 0%,#6f6fd0 32%,#4a4fb0 66%,#2f337e 100%) fixed}
+html body:before{background-image:linear-gradient(#ffffff26 2px,transparent 2px),linear-gradient(90deg,#ffffff26 2px,transparent 2px)}
+
+/* 픽셀 그림: 바탕 하늘 장식은 흰색, 창 위 캐릭터·하트는 컬러 그대로 */
+html .sky img{filter:grayscale(1) brightness(1.35) contrast(1.1)}
+html .lives{background:var(--paper)}
+
+/* 창: 크림 종이 + 남색 잉크, 제목줄은 창마다 다른 색 */
+html .window,html .card,html .note{background:var(--paper)}
+html .window-title{background:var(--hot)}
+html #write>.window-title{background:var(--lime)}
+html #selected>.window-title{background:var(--sun)}
+html #guide>.window-title{background:var(--sky)}
+html .hero h1 .hl{background:linear-gradient(transparent 58%,var(--lime) 58%)}
+html .tag{background:#fff3b8}
+html .tag+.tag{background:#d6f0ff}
+
+/* 질문 카드 분류 띠: 분류마다 색 */
+html .card[data-cat="올해의 나"]>.category{background:#ffd3ec}
+html .card[data-cat="올해의 일"]>.category{background:#e6f8a8}
+html .card[data-cat="올해의 우리"]>.category{background:#cfeeff}
+html .card[data-cat="내년의 OO"]>.category{background:#fff0a8}
+html .note:before{color:#ff4fae}
+
+/* 버튼·막대 */
+html button{background:var(--paper)}
+html button.active,html .primary,html button.primary{background:var(--hot)}
+html .start-writing{background:var(--lime)}
+html #filters button.active{background:var(--lime)}
+html nav.toolbar{background:#1e1b4be8}
+html nav.toolbar button{background:var(--paper)}
+html nav.toolbar button.active{background:var(--lime)}
+html progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,#ff5fb6 0 8px,var(--hot) 8px 11px)}
+html progress::-moz-progress-bar{background:#ff5fb6}
+html .share input{accent-color:#ff4fae}
+html .timerbox{background:#e6f5ff}
+html .prompt{background:#fff6d6}
+html .receipt-badge{background:var(--sun)}
+html footer a{color:var(--sun)}
+
+/* 파일 저장·불러오기·기록 지우기 버튼은 쓰지 않음 (답은 브라우저에 자동 저장) */
+html #write>.toolbar:has(#download){display:none}
+
+/* 나만의 항목 */
+html .card[data-cat="나만의 항목"]>.category,html .add-card>.category{background:#e4dcff}
+html .card .custom-del{position:absolute;top:4px;right:8px;min-height:0;padding:2px 8px;font-size:.7rem;border-width:1.5px;box-shadow:none;background:#fff}
+html .add-card{border-style:dashed;box-shadow:none;background:#fbfaf5e6}
+html .add-form{display:flex;gap:8px;margin:10px 0 2px}
+html .add-form input{flex:1;min-width:0;padding:9px 12px;min-height:44px}
+html .add-form button{min-height:44px;padding:8px 16px;background:var(--lime)}
+html .add-msg{margin:6px 0 0;font-size:.75rem;color:#c2337f;min-height:0}
+html .add-msg:empty{display:none}
+html .card[data-cat="나만의 항목"]>.category:after,html .add-card>.category:after{display:none}
+
+/* 본문 서체: 글은 고딕(Pretendard), 제목·라벨·버튼은 도트 서체 그대로 */
+html body,html input,html textarea,html select{font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;letter-spacing:-.01em}
+html h1,html h2,html header,html .desktop-status,html .window-title,html .eyebrow,html .category,html .tag,html button,
+html .note:before,html .receipt-badge,html .time,html .timer,html .share{font-family:MemoryPixel,monospace;letter-spacing:0}
+html .card h3,html .agenda strong,html .prompt strong{font-weight:700;letter-spacing:-.02em}

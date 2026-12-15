@@ -1,0 +1,18 @@
+/* 01·02·03 탭 = 화면 아래 떠 있는 고정 바 (모서리 0, 파랑 잉크 테두리) */
+nav.toolbar{position:fixed!important;top:auto!important;left:50%!important;bottom:16px!important;transform:translateX(-50%)!important;
+  width:min(540px,calc(100vw - 24px))!important;height:58px!important;margin:0!important;padding:0!important;gap:0!important;z-index:60!important;
+  display:flex;align-items:stretch;background:#fffdf8 var(--grain,none)!important;border:1.5px solid #6074d5!important;border-radius:0!important;
+  box-shadow:0 2px 0 #6074d5,0 14px 28px -12px #3b1d5a66!important}
+nav.toolbar button{flex:1;height:auto!important;margin:0!important;padding:6px 8px!important;border:0!important;border-radius:0!important;
+  border-left:1px solid #6074d566!important;background:transparent!important;color:#3c4a9e!important;
+  display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:8px!important;font-size:14px!important;font-weight:600!important}
+nav.toolbar button:first-child{border-left:0!important}
+nav.toolbar button .meta{font-size:9.5px!important;color:#6074d5!important;letter-spacing:.1em}
+nav.toolbar button.active{background:#6074d5!important;color:#fffdf8!important;border-color:#6074d5!important}
+nav.toolbar button.active .meta{color:#fffdf8b3!important}
+nav.toolbar button:focus-visible{outline:2px solid #1c1a17;outline-offset:-4px}
+body{padding-bottom:96px!important}
+body.view-focused nav.toolbar{margin-top:0!important}
+@media(max-width:520px){nav.toolbar{bottom:max(12px,env(safe-area-inset-bottom))!important;height:54px!important}
+  nav.toolbar button{flex-direction:column!important;gap:2px!important;font-size:13px!important}}
+@media print{nav.toolbar{display:none!important}}

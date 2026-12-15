@@ -1,0 +1,11 @@
+/* 좌상단 로고 = 벽에 붙인 한글 스티커 두 장 */
+.wordmark.wm-sticker{display:inline-flex;align-items:center;gap:0;color:inherit;text-decoration:none;font-family:'Do Hyeon',var(--text,sans-serif);letter-spacing:-.02em}
+.wm-sticker .wm-label{display:inline-block;background:#fffdf8;color:#3c4a9e;font-weight:400;font-size:21px;line-height:1;padding:9px 14px 7px;transform:rotate(-3deg);
+  box-shadow:0 1px 1px #5a1d4a33,0 6px 12px -6px #5a1d4a66;filter:url(#wm-ink)}
+.wm-sticker .wm-blob{display:inline-block;background:#1c1a17;color:#fffdf8;font-style:normal;font-size:19px;line-height:1;padding:10px 18px 8px;border-radius:50%;
+  margin-left:-8px;transform:rotate(5deg) translateY(2px);box-shadow:0 6px 12px -6px #5a1d4a80;filter:url(#wm-ink)}
+.wm-sticker:hover .wm-label{transform:rotate(-1deg)}
+.wm-sticker:focus-visible{outline:2px solid #fffdf8;outline-offset:6px}
+@media(max-width:520px){.wm-sticker .wm-label{font-size:16px;padding:7px 10px 5px}.wm-sticker .wm-blob{font-size:14px;padding:8px 13px 6px}}
+.wm-sticker .wm-label,.wm-sticker .wm-blob{font-family:'Do Hyeon',var(--text,sans-serif)!important;font-weight:400!important;letter-spacing:-.02em!important}
+@media(max-width:520px){.clip.clip-img{left:auto;right:14%}}

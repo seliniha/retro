@@ -1,0 +1,3 @@
+/* 분홍 배경 별 = 손으로 찍은 별 에셋(블루 #6577d4로 재색) */
+body{background-image:url(assets/stars-tile.webp)!important;background-size:850px 760px!important}
+@media(max-width:520px){body{background-size:620px 560px!important}}

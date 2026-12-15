@@ -1,0 +1,109 @@
+/* 표지 디테일 다듬기 */
+/* 사원증 사진: 옆 친구 팔이 보이지 않게 가운데 친구만 */
+.id-photo img{width:448%!important;transform:translate(-53.2%,-53.6%)!important}
+/* 타이틀 이미지와 한글 부제 사이 간격 */
+.hero h1.ink-title{margin-bottom:16px!important}
+/* 바이라인 한 줄 기준선 정렬 + 작은 메타 글씨 읽히게 */
+.byline span{font-size:8.5px!important;letter-spacing:.04em!important}
+.to-foot{font-size:9px!important;color:#3c4a9e!important;letter-spacing:.04em!important}
+@media(max-width:520px){.byline span{font-size:8px!important}.to-foot{font-size:8px!important}}
+/* 달력: 머리·숫자·시간 모두 카드 정중앙 */
+.tearoff>.to-head,.tearoff>.to-num,.tearoff>.to-foot{width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;float:none!important;align-self:stretch!important;text-align:center!important;left:auto!important;right:auto!important}
+.tearoff>.to-head{display:block!important}
+.tearoff>.to-foot{padding-left:5px!important;padding-right:5px!important}
+/* 숫자 자간을 좁힌 만큼 오른쪽으로 밀리는 것 보정 */
+.tearoff>.to-num{text-indent:-.154em!important}
+/* 발언 타이머: 떠 있는 원 두 개 제거 + 카드 정돈 */
+.timerbox:after{content:none!important;display:none!important}
+.timerbox{border:1.5px solid #6074d5!important;background:#fffdf8!important;box-shadow:0 1px 0 #6074d522,0 14px 28px -18px #3c2a6e66!important}
+.timerbox:before{font-family:'DM Mono',ui-monospace,monospace!important;font-size:13px!important;font-weight:500!important;letter-spacing:.18em!important;padding:13px 0 11px!important;border-bottom:1.5px solid #6074d5!important}
+.timerbox #clock{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.timerbox select{border-radius:0!important;border-width:1.5px!important;background-color:#fffdf8!important}
+.timerbox #start{background:#6074d5!important;color:#fffdf8!important;border:1.5px solid #6074d5!important}
+.timerbox #reset{background:transparent!important;border:1.5px solid #6074d5!important;color:#6074d5!important}
+.timerbox #start:hover{background:#4c5fc0!important}
+.timerbox .small{opacity:.8}
+/* 2차 다듬기 */
+/* 안쪽 화면: 스티커 로고와 종이 사이 숨 쉴 틈 */
+body.view-focused .masthead{padding-bottom:20px!important}
+/* 질문 카드: 번호·설명·담기 체크 읽히게 */
+.card:before{font-size:10px!important;color:#6074d5!important;letter-spacing:.12em!important}
+.card .small{font-size:13px!important;color:#5b6290!important}
+.card label.share{font-size:12.5px!important;gap:6px}
+/* 영수증 화면: 저장 버튼을 주인공으로 */
+.receipt-actions button.primary{background:#6074d5!important;color:#fffdf8!important;border:1.5px solid #fffdf8!important;font-size:15px!important;font-weight:700!important;padding:16px 34px!important;box-shadow:0 10px 22px -10px #2b1f5ecc!important}
+.receipt-actions button.primary:hover{background:#4c5fc0!important}
+.receipt-actions button.primary:focus-visible{outline:2px solid #fffdf8;outline-offset:3px}
+/* 표지 옆 카드: 더 겹쳐서 쌓인 느낌 */
+.cluster>.sticky{top:250px;left:56%}
+.cluster>.planner{top:405px;left:63%}
+.cluster>.tearoff{top:572px;left:74%}
+@media(min-width:1500px){.cluster>.sticky{top:262px}.cluster>.planner{top:425px}.cluster>.tearoff{top:600px}}
+@media(max-width:899px){.cluster>.sticky{left:auto;top:40px}.cluster>.planner{left:5%;top:232px}.cluster>.tearoff{left:auto;top:205px}}
+@media(max-width:520px){.cluster>.sticky{top:44px}.cluster>.planner{top:196px}.cluster>.tearoff{top:178px}}
+.cluster>.sticky{left:58.5%}@media(max-width:899px){.cluster>.sticky{left:auto}}
+@media(max-width:520px){.cluster{height:392px!important;min-height:0!important}}
+/* 모바일: 카드 묶음을 메인 메모 아래쪽까지 끌어올려 겹치기 (기억 담기 시작 버튼은 안 가림) */
+@media(max-width:899px){.cluster{position:relative;z-index:5;margin-top:-22px!important}}
+@media(max-width:520px){.cluster{margin-top:-22px!important}.cluster>.idcard{top:2px}}
+/* 영문 타이틀: 시각적으로 오른쪽 쏠림 → 왼쪽으로 */
+h1.ink-title img{translate:-3.5% 0}
+/* 모바일 3차: 아이디카드는 메인 메모 뒤로, 노란 메모↔달력 겹치기 */
+@media(max-width:899px){.cluster{z-index:auto!important}.cluster>.idcard{z-index:3}.cluster>.planner{z-index:4}.cluster>.sticky{z-index:7}.cluster>.tearoff{z-index:8}}
+@media(max-width:520px){.cluster{margin-top:-62px!important;height:380px!important}.cluster>.sticky{top:84px}.cluster>.planner{top:190px}.cluster>.tearoff{top:180px}}
+@media(max-width:520px){.cluster>.tearoff{top:208px}}
+/* 팝업(영수증 발급 안내): 가운데 정렬 + 페이지 톤에 맞춤 */
+dialog.receipt-guard{width:min(340px,calc(100vw - 48px))!important;border:1.5px solid #6074d5!important;background:#fff287!important;box-shadow:0 18px 40px -16px #2b1f5ecc!important;text-align:center}
+dialog.receipt-guard::backdrop{background:#3a1f5c66!important;backdrop-filter:blur(3px)}
+.receipt-guard .window-title{padding:22px 24px 0!important;text-align:center!important;font-size:10.5px!important;letter-spacing:.18em!important;color:#6074d5!important}
+.receipt-guard .rg-body{padding:12px 26px 26px!important;text-align:center!important}
+.receipt-guard strong{font-size:23px!important;color:#4c5fc0!important;margin-bottom:10px!important;word-break:keep-all}
+.receipt-guard p{font-size:15px!important;line-height:1.65!important;color:#4c5fc0!important;word-break:keep-all!important;text-wrap:balance;margin:0 auto 22px!important;max-width:250px}
+.receipt-guard button{width:100%!important;border-radius:0!important;background:#6074d5!important;color:#fffdf8!important;border:0!important;min-height:50px;font-size:15px!important;font-weight:700!important}
+.receipt-guard button:focus-visible{outline:2px solid #4c5fc0;outline-offset:3px}
+/* 3차 다듬기 */
+/* 함께 나누기: 검정으로 남아 있던 제목 두 개를 페이지 잉크색으로 */
+#guide h2{color:#4c5fc0!important}
+/* 질문 카드: 회색 구분선·필기줄을 파란 잉크 톤으로 */
+.card{border-bottom-color:#6074d533!important}
+.card textarea{background-image:repeating-linear-gradient(transparent 0 31px,#6074d540 31px 32px)!important}
+/* 표지로 링크: 누를 수 있게 조금 크게 */
+.archive-home{font-size:13px!important;padding:6px 0;display:inline-block}
+/* 표지 메모 겹침: 손으로 툭툭 올려둔 느낌
+   - 각도를 ±7° 번갈아가 아니라 제각각 (작게 + 하나만 크게)
+   - 세로 한 줄 정렬을 깨고 좌우로 살짝 엇갈림
+   - 그림자 2겹(바닥 접촉 + 부드러운 공중), 위에 놓인 카드일수록 깊게 */
+@media(min-width:900px){
+  .cluster>.idcard{--rot:3.5deg!important;left:60%}
+  .cluster>.sticky{--rot:-4deg!important;left:57%;top:258px}
+  .cluster>.planner{--rot:1.5deg!important;left:65.5%;top:416px}
+  .cluster>.tearoff{--rot:-9deg!important;left:62%;top:598px}
+}
+@media(min-width:1500px){.cluster>.sticky{top:270px}.cluster>.planner{top:436px}.cluster>.tearoff{top:628px}}
+@media(max-width:899px){
+  .cluster>.idcard{--rot:-3deg!important}
+  .cluster>.sticky{--rot:4.5deg!important}
+  .cluster>.planner{--rot:1.5deg!important}
+  .cluster>.tearoff{--rot:-6.5deg!important}
+}
+.cluster>.idcard{box-shadow:0 1px 1px #5a1d4a22,0 8px 16px -10px #3c1f5c66!important}
+.cluster>.planner{box-shadow:0 1px 1px #5a1d4a22,0 10px 20px -12px #3c1f5c70!important}
+.cluster>.sticky{box-shadow:0 1px 1px #5a1d4a1f,0 16px 22px -14px #3c1f5c80,0 3px 0 -1px #e8d96a!important;
+  background-image:linear-gradient(176deg,transparent 78%,#00000008)!important}
+.cluster>.tearoff{box-shadow:0 1px 1px #5a1d4a26,0 18px 30px -14px #3c1f5c88!important}
+@media(min-width:900px){.cluster>.tearoff{top:614px}}@media(min-width:1500px){.cluster>.tearoff{top:644px}}
+/* 4차 다듬기 */
+/* 타이머 버튼: 시작/다시 설정 같은 너비로 나란히 */
+.timerbox #start,.timerbox #reset{min-width:0!important;width:132px;padding-left:0!important;padding-right:0!important}
+@media(max-width:520px){.timerbox #start,.timerbox #reset{width:calc(50% - 10px);max-width:140px}}
+/* 맨 아래 출처 문구: 단어 단위로 고르게 줄바꿈 */
+footer{word-break:keep-all!important;text-wrap:balance}
+footer p{max-width:440px;margin-left:auto!important;margin-right:auto!important;line-height:1.75}
+@media(min-width:521px) and (max-width:899px){.cluster{margin-top:-50px!important;height:430px!important;min-height:0!important}.cluster>.sticky{top:70px}}
+/* 처음부터 다시 쓰기: 작게, 눈에 띄지 않게 */
+.restart-row{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto 28px;padding-top:22px;border-top:1px dashed #6074d540;text-align:center}
+.restart-link{all:unset;cursor:pointer;font-size:13px;color:#6074d5;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.restart-link:hover{color:#4c5fc0}
+.restart-link:focus-visible{outline:2px solid #6074d5;outline-offset:2px}
+.restart-note{font-size:11.5px;color:#6074d5;opacity:.7;word-break:keep-all}
+@media print{.restart-row{display:none}}

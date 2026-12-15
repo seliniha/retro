@@ -1,0 +1,8 @@
+/* 집게 = 검은 바인더 집게 실물 사진 */
+.clip.clip-img{height:auto;width:76px;left:15%;top:-47px;transform:rotate(-2deg);filter:drop-shadow(0 1px 1px #0006) drop-shadow(2px 7px 5px #0004)}
+@media(max-width:899px){.clip.clip-img{width:62px;top:-39px}}
+@media(max-width:520px){.clip.clip-img{width:54px;top:-34px}}
+/* 더 크게 */
+.clip.clip-img{width:104px;left:13%;top:-64px}
+@media(max-width:899px){.clip.clip-img{width:84px;top:-52px}}
+@media(max-width:520px){.clip.clip-img{width:72px;top:-45px}}
