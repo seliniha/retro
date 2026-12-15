@@ -159,3 +159,7 @@ footer p{max-width:440px;margin-left:auto!important;margin-right:auto!important;
 @media(max-width:520px){.wm-mono .wm-line i.wm-stars{width:30px;font-size:6.5px!important}}
 .wm-mono .wm-line i.wm-stars{-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
 .wm-mono .wm-line i.wm-l{-webkit-mask-image:linear-gradient(270deg,#000 70%,transparent);mask-image:linear-gradient(270deg,#000 70%,transparent)}
+/* 영수증 저장 영역: 버튼 아래 가운데에 다시 내려받기 링크 1개 */
+.receipt-actions{flex-direction:column!important;align-items:center!important;gap:14px!important}
+.receipt-actions .download-link{font-size:13px;color:#fffdf8;text-decoration:underline;text-underline-offset:3px;opacity:.9}
+.receipt-actions .download-link:hover{opacity:1}
