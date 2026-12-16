@@ -45,7 +45,35 @@
   }
 
   // 배경 사진: 파도를 넘어온 한 해 (Unsplash, @llxvisuals) — 색을 진하게 보정한 사본
-  const BG = new Image(); BG.src = './bg/wave.jpg';
+  // 파도 사진 6종(모두 Unsplash 무료 라이선스, 같은 핑크·블루 톤으로 보정). 만들 때마다 하나를 무작위로 고른다.
+  const BGS = ['wave.jpg', 'wave-2.jpg', 'wave-3.jpg', 'wave-4.jpg', 'wave-5.jpg', 'wave-6.jpg'].map(f => { const im = new Image(); im.src = './bg/' + f; return im; });
+  let lastBg = -1;
+  const pickBg = () => {
+    const ok = BGS.map((im, i) => i).filter(i => ready(BGS[i]) && i !== lastBg);
+    if (!ok.length) return ready(BGS[lastBg]) ? BGS[lastBg] : null;
+    lastBg = ok[Math.floor(Math.random() * ok.length)];
+    return BGS[lastBg];
+  };
+
+  // 필름 그레인: 저장 이미지 기준 2px 입자(폰에서 줄여 봐도 남게) 사진 위에만 얹는다. 영수증 종이는 그 뒤에 그려서 깨끗하다.
+  let grainTile = null;
+  const grain = (ctx) => {
+    if (!grainTile) {
+      grainTile = document.createElement('canvas'); grainTile.width = grainTile.height = 256;
+      const g = grainTile.getContext('2d'), d = g.createImageData(256, 256);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const v = Math.random() * 255;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255;
+      }
+      g.putImageData(d, 0, 0);
+    }
+    ctx.save(); ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .2;
+    ctx.fillStyle = ctx.createPattern(grainTile, 'repeat');
+    ctx.translate(Math.random() * 256 | 0, Math.random() * 256 | 0);
+    ctx.fillRect(-256, -256, ctx.canvas.width + 256, ctx.canvas.height + 256);
+    ctx.restore();
+  };
 
   posterFromReceipt = function (paper, page, total) {
     const W = 1080;
@@ -58,10 +86,12 @@
     const ctx = c.getContext('2d'); ctx.scale(S, S);
 
     // 1) 사진을 화면 가득(cover)
-    if (ready(BG)) {
+    const BG = pickBg();
+    if (BG) {
       const s = Math.max(W / BG.naturalWidth, H / BG.naturalHeight);
       const dw = BG.naturalWidth * s, dh = BG.naturalHeight * s;
       ctx.drawImage(BG, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      grain(ctx);
     } else {
       const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f6a13a'); g.addColorStop(.4, '#c9733f'); g.addColorStop(1, '#13324f');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -77,10 +107,10 @@
     side.addColorStop(0, 'rgba(40,30,10,.06)'); side.addColorStop(.12, 'rgba(0,0,0,0)'); side.addColorStop(.88, 'rgba(0,0,0,0)'); side.addColorStop(1, 'rgba(40,30,10,.07)');
     sc.fillStyle = side; sc.fillRect(0, 0, pw, ph);
 
-    // 3) 크게, 살짝 기울여 띄우기
+    // 3) 크게, 살짝 기울여 얹기
     ctx.save();
     ctx.translate(W / 2, H / 2 + 6); ctx.rotate(-.022);
-    ctx.shadowColor = 'rgba(10,20,40,.5)'; ctx.shadowBlur = 40 * S; ctx.shadowOffsetX = 6 * S; ctx.shadowOffsetY = 22 * S;
+    // 그림자 없이 플랫하게
     ctx.drawImage(sheet, -pw / 2, -ph / 2, pw, ph);
     ctx.restore();
     return c;
