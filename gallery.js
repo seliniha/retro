@@ -18,6 +18,15 @@
     <path d="${DOODLE[n]}"/>
   </g></svg>`;
 
+  // 카드 둘레의 손그림 반짝이: [x%, y%, 크기px, 지연s, 모양]
+  const TW_SHAPE = {
+    a: 'M12 2c.6 5 2 8.6 10 10-8 1.4-9.4 5-10 10-.6-5-2-8.6-10-10 8-1.4 9.4-5 10-10z',
+    b: 'M12 4v16 M4 12h16',
+    c: 'M12 5v14 M5 12h14 M7 7l10 10 M17 7L7 17'
+  };
+  const TWINKLES = [[-38,12,22,0,'a'],[128,4,15,.7,'b'],[136,62,20,1.4,'a'],[-30,74,13,2.1,'c'],[54,-16,12,1.05,'b'],[112,104,11,.35,'c']]
+    .map(([x,y,sz,d,k]) => `<span class="g-tw" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;--d:${d}s"><svg viewBox="0 0 24 24"><path d="${TW_SHAPE[k]}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" filter="url(#g-wobble)"/></svg></span>`).join('');
+
   const g = document.createElement('section');
   g.className = 'gallery';
   g.setAttribute('role', 'dialog');
@@ -34,7 +43,7 @@
       </div>
     </div>
     <div class="g-drop" tabindex="0" aria-label="영수증 이미지 고르기">
-      <div class="g-slots" aria-hidden="true">${[1,2,3,4,5].map(n => `<div class="g-slot" style="--n:${n}"><b>${doodle(n)}</b><i>0${n}</i></div>`).join('')}</div>
+      <div class="g-slots" aria-hidden="true">${[1,2,3,4,5].map(n => `<div class="g-slot" style="--n:${n}"><b>${doodle(n)}</b><i>0${n}</i></div>`).join('')}${TWINKLES}</div>
       <p class="g-empty-sub"><span class="g-desk-only">영수증 이미지를 이 화면에 끌어다 놓아 주세요. 여러 장도 한 번에 돼요.</span><span class="g-mobile-only">사진첩이나 파일에서 영수증을 골라 주세요.</span></p>
       <button class="g-btn solid" data-act="add">이미지 고르기</button>
     </div>
@@ -163,6 +172,19 @@
     const anchor = guide.querySelector('.prompt');
     anchor ? anchor.before(row) : guide.append(row);
   }
+
+  // 빈 화면 맨 앞 카드: 손그림이 몇 초마다 바뀜(별→하트→스마일→소용돌이→반짝이)
+  const front = g.querySelector('.g-slot:nth-child(3) b');
+  let dn = 3;
+  setInterval(() => {
+    if (!g.classList.contains('open') || items.length || document.hidden || !front) return;
+    dn = dn % 5 + 1;
+    front.classList.add('swap');
+    setTimeout(() => {
+      front.querySelectorAll('path').forEach(p => p.setAttribute('d', DOODLE[dn]));
+      front.classList.remove('swap');
+    }, 260);
+  }, 2600);
 
   window.openReceiptGallery = open;
   if (location.hash === '#gallery') open();

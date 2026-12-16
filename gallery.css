@@ -178,3 +178,43 @@ html.gallery-on,html.gallery-on body{overflow:hidden}
 /* 그레인·판 어긋남 되돌림 (그레인 넣기 전으로) */
 .g-slot b::before{content:none!important}
 .g-mis{display:none}
+
+/* 빈 화면 v7: 카드 다섯 장을 한 더미로 겹쳐 쌓기 (번호 숨김) */
+.g-slots{position:relative;display:block;width:clamp(96px,9vw,128px);aspect-ratio:9/16;gap:0;margin-bottom:clamp(30px,5vh,48px)}
+.g-slot{position:absolute;inset:0;width:auto;aspect-ratio:auto;
+  rotate:calc((var(--n) - 3) * 4.5deg);translate:calc((var(--n) - 3) * 7px) calc(abs(var(--n) - 3) * 3px);
+  transition:rotate .45s cubic-bezier(.34,1.56,.64,1),translate .45s cubic-bezier(.34,1.56,.64,1)}
+.g-slot b{inset:0!important}
+.g-slot i{display:none}
+.g-slot:not(:nth-child(3)) b svg{opacity:0!important}
+.g-slot:nth-child(3){z-index:5}
+.g-slot:nth-child(2),.g-slot:nth-child(4){z-index:4}
+.g-slot:nth-child(2) b,.g-slot:nth-child(4) b{filter:brightness(.94)}
+.g-slot:nth-child(1) b,.g-slot:nth-child(5) b{filter:brightness(.88)}
+@media (prefers-reduced-motion: no-preference){
+  .g-slot{animation:none!important}
+  .g-slots{animation:g-bob 3.6s ease-in-out infinite}
+}
+.g-drop.over .g-slot{rotate:calc((var(--n) - 3) * 12deg);translate:calc((var(--n) - 3) * 22px) calc(abs(var(--n) - 3) * 10px)}
+@media (max-width:700px){.g-slots{width:96px}.g-slot{width:auto}}
+.g-slot:nth-child(1){translate:-14px 6px}.g-slot:nth-child(2){translate:-7px 2px}.g-slot:nth-child(3){translate:0 0}.g-slot:nth-child(4){translate:7px 2px}.g-slot:nth-child(5){translate:14px 6px}
+.g-drop.over .g-slot:nth-child(1){translate:-44px 20px}.g-drop.over .g-slot:nth-child(2){translate:-22px 6px}.g-drop.over .g-slot:nth-child(4){translate:22px 6px}.g-drop.over .g-slot:nth-child(5){translate:44px 20px}
+@media (max-width:700px){.g-slots{width:80px!important}}
+
+/* 더미 3장 + 앞 카드 그림 바뀜 */
+.g-slot:nth-child(1),.g-slot:nth-child(5){display:none}
+.g-slot:nth-child(2){rotate:-6deg;translate:-9px 4px}
+.g-slot:nth-child(4){rotate:6deg;translate:9px 4px}
+.g-drop.over .g-slot:nth-child(2){rotate:-14deg;translate:-30px 10px}
+.g-drop.over .g-slot:nth-child(4){rotate:14deg;translate:30px 10px}
+.g-slot:nth-child(3) b svg{transition:opacity .26s ease,transform .26s ease}
+.g-slot:nth-child(3) b.swap svg{opacity:0!important;transform:scale(.6) rotate(-8deg)}
+
+/* 카드 둘레 손그림 반짝이 */
+.g-tw{position:absolute;z-index:6;color:#fffdf8;translate:-50% -50%;pointer-events:none;opacity:.85}
+.g-tw svg{display:block;width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion: no-preference){
+  @keyframes g-twinkle{0%,100%{opacity:.15;transform:scale(.55) rotate(0deg)}45%{opacity:1;transform:scale(1.08) rotate(12deg)}60%{opacity:.9;transform:scale(.95) rotate(8deg)}}
+  .g-tw{animation:g-twinkle 2.8s ease-in-out infinite;animation-delay:var(--d)}
+}
+.g-drop.over .g-tw{opacity:1}
